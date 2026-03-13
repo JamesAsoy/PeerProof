@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PeerProof | Anonymous Confession Wall</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="noise"></div>
+
+  <header class="site-header">
+    <div>
+      <p class="eyebrow">Community feedback wall</p>
+      <h1>PeerProof</h1>
+      <p class="tagline">Post reviews, vote with one account per user, and keep rankings live with vote score sync.</p>
+    </div>
+    <button id="newPostQuickAction" class="ghost-btn" type="button">Write Post</button>
+  </header>
+
+  <main>
+    <section class="card" id="registration">
+      <div class="card-header">
+        <h2>Create Account</h2>
+        <p>Only three fields to register. Keep it lightweight.</p>
+      </div>
+      <form id="registerForm" class="form-grid" novalidate>
+        <label>
+          Name
+          <input id="name" name="name" type="text" placeholder="Ariana L." required />
+        </label>
+        <label>
+          Password
+          <input id="password" name="password" type="password" placeholder="At least 8 characters" minlength="8" required />
+        </label>
+        <button class="solid-btn" type="submit">Register</button>
+      </form>
+      <p id="registerMessage" class="inline-message" aria-live="polite"></p>
+    </section>
+
+    <section class="layout-two-col">
+      <article class="card" id="userPanel">
+        <div class="card-header row-between">
+          <div>
+            <h2>Current User</h2>
+            <p>Posting and voting use this selected account.</p>
+          </div>
+          <span id="userCountBadge" class="badge">0 Users</span>
+        </div>
+        <label>
+          Select User
+          <select id="currentUserSelect" name="current_user_id"></select>
+        </label>
+        <p id="currentUserHint" class="inline-message" aria-live="polite"></p>
+      </article>
+
+      <article class="card" id="postComposer">
+        <div class="card-header">
+          <h2>Create Post</h2>
+          <p>Fields align with your posts table: title, content, status, user_id.</p>
+        </div>
+        <form id="postForm" class="form-grid" novalidate>
+          <label>
+            Title (text)
+            <input id="postTitle" name="title" type="text" placeholder="What happened in class today?" required />
+          </label>
+          <label>
+            Content (text)
+            <textarea id="postContent" name="content" rows="5" placeholder="Write anonymous feedback..." required></textarea>
+          </label>
+          <label>
+            Status
+            <select id="postStatus" name="status">
+              <option value="active">active</option>
+              <option value="flagged">flagged</option>
+              <option value="removed">removed</option>
+            </select>
+          </label>
+          <button class="solid-btn" type="submit">Publish Post</button>
+        </form>
+        <p class="privacy-note">Each post is tied to a user id and vote_score is synced by trigger.</p>
+        <p id="postMessage" class="inline-message" aria-live="polite"></p>
+      </article>
+    </section>
+
+    <section class="card" id="feedSection">
+      <div class="card-header row-between">
+        <div>
+          <h2>Post Wall</h2>
+          <p>Vote up or down once per user on each post.</p>
+        </div>
+        <span id="activeStatusBadge" class="badge">All Status</span>
+      </div>
+      <label>
+        Filter Status
+        <select id="statusFilter" name="status_filter">
+          <option value="all">all</option>
+          <option value="active">active</option>
+          <option value="flagged">flagged</option>
+          <option value="removed">removed</option>
+        </select>
+      </label>
+      <div id="postFeed" class="post-feed"></div>
+    </section>
+
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
